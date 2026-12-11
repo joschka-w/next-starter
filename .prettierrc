@@ -2,5 +2,20 @@
   "singleQuote": true,
   "arrowParens": "avoid",
   "printWidth": 100,
-  "plugins": ["prettier-plugin-tailwindcss"]
+  "plugins": ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
+  "importOrder": [
+    "^.+\\.(css|scss|less)$",
+    "",
+    "^(react/(.*)$)|^(react$)",
+    "^(next/(.*)$)|^(next$)",
+    "",
+    "<BUILTIN_MODULES>",
+    "<THIRD_PARTY_MODULES>",
+    "",
+    "^@/(?!components/)(.*)$",
+    "^[./]",
+    "",
+    "^@/components/(.*)$"
+  ],
+  "importOrderTypeScriptVersion": "5.0.0"
 }

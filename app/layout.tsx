@@ -1,21 +1,13 @@
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono, Inter, Figtree } from 'next/font/google';
 import './globals.css';
-import { cn } from "@/lib/utils";
 
-const figtreeHeading = Figtree({subsets:['latin'],variable:'--font-heading'});
+import type { Metadata } from 'next';
+import { Figtree, Geist_Mono, Inter } from 'next/font/google';
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+import { cn } from '@/lib/utils';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+const figtreeHeading = Figtree({ subsets: ['latin'], variable: '--font-heading' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Next Starter',
@@ -24,7 +16,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, figtreeHeading.variable)}>
+    <html
+      lang="en"
+      className={cn(
+        'dark h-full font-sans antialiased',
+        geistMono.variable,
+        inter.variable,
+        figtreeHeading.variable,
+      )}
+    >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
